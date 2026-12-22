@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>You and Me</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;background:#1c0912;color:#ffe7c6;font:italic 20px Georgia,serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none;cursor:pointer}
+#stage{pointer-events:none}button{font:inherit;color:inherit;cursor:pointer;background:none;padding:10px 16px;border:0;text-shadow:0 2px 6px #150409;transition:color .2s,background .2s}
+button:hover,button:focus-visible{color:white;background:#f3b2771a}button:focus-visible{outline:1px solid #fecc99}
+nav{position:fixed;display:flex;align-items:center;justify-content:center;gap:12px;bottom:max(env(safe-area-inset-bottom),4vh);right:4%;background:#200a12c9;border:1px solid #ffc8864d;border-radius:30px;padding:4px 10px;box-shadow:0 5px 24px #1a070e44}
+nav button{border-radius:25px}#play{display:grid;place-items:center;padding:10px 12px}svg{width:19px;height:19px;fill:currentColor}
+#enter{border-left:1px solid #ffe3b849;border-radius:0;padding:5px 12px 5px 21px}
+#keys{display:none;position:fixed;inset:0;pointer-events:none;text-align:center;background:linear-gradient(#170710a6,transparent 27%,transparent 70%,#150610de)}
+#keys>*{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}#keys button{pointer-events:auto}
+#keys #back{top:4%;left:3%;transform:none;font-size:17px}
+h1{font:italic clamp(21px,3.6vmin,36px) Georgia;margin:0;top:6%}
+#chords{bottom:10%;display:flex;gap:clamp(6px,3vw,54px)}
+#chords button{font-size:clamp(19px,3.3vmin,34px);padding:8px clamp(7px,2vw,24px);border-bottom:1px solid transparent}
+#chords button[aria-pressed=true]{border-color:#f2bf8c;color:#ffcb86}
+#tip{bottom:4%;font:13px system-ui;letter-spacing:.035em;color:#f6d4bc}
+#keys #range{top:14%;font-size:16px}
+body.free #keys{display:block}body.free nav{display:none}
+@media(max-width:600px){nav{font-size:16px;gap:2px;padding:2px 6px}#enter{padding:6px 9px 6px 14px}#tip{font-size:11px}}
+@media(max-height:490px){#tip{display:none}#chords{bottom:2%}#keys #range{left:auto;right:3%;transform:none;top:3%}nav{font-size:15px;padding:0 6px}}
+</style></head>
+<body><canvas id="stage"></canvas><canvas id="guitar" tabindex="0" aria-label="Guitar. Space to play or pause. F for free play. Use A S D J K L to pick strings."></canvas>
+<nav><button id="play" aria-label="Play intro"><svg viewBox="0 0 20 20"><path d="M4 1L19 10L4 19Z"/></svg></button><button id="enter">Free Play</button></nav>
+<div id="keys"><button id="back">‹ Replay</button><h1>Free Play</h1><button id="range"></button><div id="chords"></div><div id="tip"></div></div>
+<audio preload="auto" src="intro.mp3"></audio>
+<script src="samples.js"></script><script src="score.js"></script><script src="light.js"></script><script src="scene.js"></script></body></html>
